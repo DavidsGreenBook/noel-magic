@@ -4,9 +4,9 @@ VCX's Noel Magic là ứng dụng sinh nhật tháng 12 cho 26 người, chạy 
 
 ## Thử nhanh
 
-Mở link GitHub Pages trong mục **About** của repo. Dùng một trong 6 người chơi mẫu, nhấn **Enter** để quay. Nhịp đầu khoảng 120 lượt nhân vật/giây, duy trì 1,8 giây rồi hãm trong 1 giây; tổng lượt 2,8 giây. Không cần đăng nhập, khóa API hoặc cài đặt phần mềm.
+Mở link GitHub Pages trong mục **About** của repo. Dùng một trong 6 người chơi mẫu, nhấn **Enter** để quay. Mỗi lượt kéo dài 6 giây: dải 68 ô trượt từ phải sang trái theo cubic-bezier(0.1, 0.9, 0.2, 1), chạy nhanh rồi chậm dần ở các ô cuối. Kết quả được chọn một lần trước khi chạy và đặt ở ô số 60; điểm dừng lệch ngẫu nhiên ±38% bề rộng ô, luôn nằm trong ô trúng. Tiếng tick bám ranh giới ô đi qua vạch chọn (gộp khi vượt nhịp khung hình). Không cần đăng nhập, khóa API hoặc cài đặt phần mềm.
 
-**Phím thao tác:** Enter = bắt đầu · N = người tiếp theo · H = ẩn/hiện điều khiển BTC · F = toàn màn hình.
+**Phím thao tác:** Enter = bắt đầu · N = người tiếp theo · H = ẩn/hiện điều khiển BTC · F = toàn màn hình · G = ảnh tập thể.
 
 ## Nội dung cần team review
 
@@ -14,7 +14,8 @@ Mở link GitHub Pages trong mục **About** của repo. Dùng một trong 6 ng�
 - Vị trí mặt trên cả 8 nhân vật, độ rõ khi chiếu màn hình lớn.
 - Confetti, pháo hoa, âm thanh và màn chúc mừng.
 - Luồng chọn người, nhập danh sách, tải/căn ảnh và chuyển người tiếp theo.
-- Tải ảnh kỷ niệm từng người và ảnh chung trong Bộ sưu tập.
+- Tải ảnh kỷ niệm từng người và sân khấu **Ảnh tập thể**: mọi nhân vật đứng chung, có tên và logo VCX.
+- Ảnh tập thể dùng kết quả mới nhất cho mỗi người; 26 người xếp thành 2 hàng. Có trình chiếu và tải PNG 4K (3840 × 2160). Bộ sưu tập vẫn lưu mọi lượt quay.
 
 Có thể ghi góp ý tại tab **Issues**, kèm trình duyệt, kích thước màn hình và thao tác tái hiện nếu gặp lỗi.
 
