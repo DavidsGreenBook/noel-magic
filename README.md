@@ -43,6 +43,7 @@ python -m http.server 8080
 Mở `http://localhost:8080`. Kiểm tra:
 
 ```sh
+node build.mjs
 node --check app.js
 node --check stage.js
 node checks.mjs
@@ -56,3 +57,7 @@ node checks.mjs
 - `checks.mjs`: CSV, tên tiếng Việt, căn toàn thân, chu kỳ 26 lượt, đồng bộ vị trí dải quay/kết quả, giảm tốc, confetti và bản sao dữ liệu.
 
 Ghép ảnh 2D theo elip trên nhân vật 3D đã kết xuất, không phải mô hình hoán đổi khuôn mặt AI hoặc mô hình 3D có thể điều khiển xương.
+
+### Sửa lỗi roll bị đứng
+
+Animation dùng cùng một đồng hồ, giới hạn tiến độ trong 0–1 và luôn giải phóng trạng thái quay nếu callback phát sinh lỗi. Có mốc hoàn tất dự phòng khi RAF bị trì hoãn. Mã app và sân khấu được đóng gói thành một tệp có tên theo hash để trình duyệt không tải lẫn hai phiên bản; chạy `node build.mjs` sau khi sửa mã. Chỉ hiển thị logo VCX ở header, chuyển sang logo sân khấu khi ẩn điều khiển.

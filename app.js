@@ -95,17 +95,17 @@ async function spin(){
  document.activeElement?.blur();spinning=true;stageMode='loading';closeRoster();$('#stage').classList.add('spinning');renderPeople();
  try{
   stageFace=await loadImage(p.face);prepareFullBodyReel(stageFace);const index=chooseCharacter();stageMode='spinning';spinStarted=performance.now();
-  reelSoft=reducedMotion();const roll=makeReelSpin(index,reelSoft);reelSequence=roll.cards;reelTarget=roll.position;reelLandingOffset=roll.landingOffset;reelPosition=0;let last=0,lastTickAt=-100,phase='';startRollAudio();$('#rollBadge').hidden=false;
-  await new Promise(resolve=>{function frame(now){const elapsed=now-spinStarted;
-   spinProgress=Math.min(1,elapsed/SPIN_DURATION);reelPosition=reelPositionAt(spinProgress);const tick=Math.round(reelPosition);
+  reelSoft=reducedMotion();const roll=makeReelSpin(index,reelSoft);reelSequence=roll.cards;reelTarget=roll.position;reelLandingOffset=roll.landingOffset;reelPosition=0;let last=0,lastTickAt=-100,phase='';startRollAudio();$('#rollBadge').hidden=false;startStageLoop();
+  await animateRoll((elapsed,progress)=>{const now=performance.now();
+   spinProgress=progress;reelPosition=reelPositionAt(spinProgress);const tick=Math.max(0,Math.min(reelSequence.length-1,Math.round(reelPosition)));
    const nextPhase=elapsed<REEL_FAST_DURATION?'boost':'brake';
    if(nextPhase!==phase){phase=nextPhase;$('#stage').dataset.rollPhase=phase;$('#rollPhaseText').textContent=phase==='boost'?'NOEL MODE: ON!':'SẮP LỘ DIỆN';$('#stageCharacterTitle').textContent=phase==='boost'?'NOEL MODE: ON!':'Sắp lộ diện…';$('#stageWish').textContent=phase==='boost'?'Giữ nụ cười — bất ngờ đang tới!':'Chậm lại một chút… ai sẽ là phiên bản của bạn?';$('#magicStatus').innerHTML=phase==='boost'?'<i></i> ĐANG ROLL NHÂN VẬT TOÀN THÂN':'<i></i> ĐANG KHÓA PHIÊN BẢN CỦA BẠN';}
    if(tick!==last){last=tick;previousCostume=stageIndex;stageIndex=reelSequence[tick].index;costumeChanged=now;if(elapsed-lastTickAt>=25){lastTickAt=elapsed;beep(1150-spinProgress*450,.018+spinProgress*.018,'square',.018);}}
-   if(elapsed<SPIN_DURATION)requestAnimationFrame(frame);else resolve();}requestAnimationFrame(frame)});
+  });
   reelPosition=reelTarget;stageIndex=index;state.used=[...new Set([...state.used,index])];
   const r={id:uid(),personId:p.id,name:p.name,face:p.face,character:index,artVersion:2,at:new Date().toISOString()};state.results.push(r);
   spinning=false;$('#rollBadge').hidden=true;$('#stage').classList.remove('spinning');showResult(r);persist();renderPeople();buildCharacters();
- }catch(err){stopRollAudio();spinning=false;$('#stage').classList.remove('spinning');resetStage();renderPeople();toast('Chưa mở được ảnh. Hãy kiểm tra khuôn mặt đã lưu và thử lại.');}
+ }catch(err){console.error('Noel roll interrupted:',err);stopRollAudio();spinning=false;$('#stage').classList.remove('spinning');resetStage();renderPeople();toast('Lượt roll bị gián đoạn. Nhấn Enter để thử lại; kết quả chưa bị ghi thêm.');}
 }
 async function portrait(canvas,result,withText=true){await Promise.all([atlasReady,vcxLogoReady]);const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#123d37');bg.addColorStop(.55,'#102d2c');bg.addColorStop(1,'#281e2c');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);const glow=ctx.createRadialGradient(W/2,H*.45,0,W/2,H*.45,W*.6);glow.addColorStop(0,'#b68e5940');glow.addColorStop(1,'#b68e5900');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);ctx.strokeStyle='#b79a6355';ctx.lineWidth=W*.002;ctx.strokeRect(W*.025,W*.025,W*.95,H-W*.05);let face;try{face=await loadImage(result.face)}catch{};drawCharacter(ctx,result.character,face,W*.1,H*.09,W*.8,H*(withText?.72:.85));if(withText){drawVCXLogo(ctx,W*.055,H*.035,W*.27,H*.075);ctx.textAlign='center';ctx.fillStyle='#dec58c';ctx.font=`${W*.032}px Georgia`;ctx.fillText("VCX's Noel Magic",W*.65,H*.069);ctx.font=`${W*.013}px Arial`;ctx.fillText('DECEMBER BIRTHDAY CLUB',W*.65,H*.092);ctx.fillStyle='#fff5df';ctx.font=`${W*.052}px Georgia`;fitText(ctx,result.name,W*.85);ctx.fillText(result.name,W/2,H*.88);ctx.fillStyle='#e4bd79';ctx.font=`${W*.026}px Arial`;ctx.fillText(characters[result.character].name,W/2,H*.925);ctx.fillStyle='#b1c1b5';ctx.font=`${W*.018}px Arial`;ctx.fillText('MỘT PHIÊN BẢN ĐẶC BIỆT · CHỈ DÀNH CHO BẠN',W/2,H*.963);}}
 function fitText(ctx,text,width){let size=parseFloat(ctx.font);while(ctx.measureText(text).width>width&&size>12){size-=1;ctx.font=ctx.font.replace(/[\d.]+px/,size+'px')}}

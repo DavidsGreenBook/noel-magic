@@ -16,7 +16,24 @@ function makeReelSpin(target,soft=false){
  const cards=Array.from({length:REEL_CARD_COUNT},(_,k)=>{let index=k===0?stageIndex:randomInt(7);if(k>0&&index>=previous)index++;if(k===REEL_WIN_INDEX)index=target;else if(k===REEL_WIN_INDEX-1||k===REEL_WIN_INDEX+1){if(index===target)index=(target+1+randomInt(7))%8;}previous=index;return{index,at:k===0?0:k-.5<position?reelTimeAt(k-.5,position):Infinity};});
  return{cards,position,landingOffset,winningIndex:REEL_WIN_INDEX};
 }
-function reelPositionAt(progress,target=reelTarget,soft=reelSoft){if(!soft)return target*reelEase(progress);return progress>=1?REEL_WIN_INDEX:Math.min(7,Math.floor(progress*8));}
+function reelPositionAt(progress,target=reelTarget,soft=reelSoft){progress=Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0));if(!soft)return target*reelEase(progress);return progress>=1?REEL_WIN_INDEX:Math.min(7,Math.floor(progress*8));}
+// Keep animation errors inside the awaited promise. A delayed RAF must not lock the host UI.
+function animateRoll(onFrame,{duration=SPIN_DURATION,now=()=>performance.now(),requestFrame=requestAnimationFrame,cancelFrame=cancelAnimationFrame,scheduleTimeout=setTimeout,cancelTimeout=clearTimeout}={}){
+ return new Promise((resolve,reject)=>{
+  const started=now();let frameId=0,deadlineId=0,finished=false,lastElapsed=0;
+  function finish(error){if(finished)return;finished=true;cancelFrame(frameId);cancelTimeout(deadlineId);if(error)reject(error);else resolve();}
+  function advance(forceEnd=false){
+   if(finished)return;
+   try{
+    const elapsed=forceEnd?duration:Math.max(lastElapsed,Math.min(duration,Math.max(0,now()-started)));lastElapsed=elapsed;
+    onFrame(elapsed,elapsed/duration);
+    if(elapsed>=duration)finish();else frameId=requestFrame(()=>advance());
+   }catch(error){finish(error);}
+  }
+  // RAF timestamps and performance.now() need not share the same precision. Use one clock.
+  try{deadlineId=scheduleTimeout(()=>advance(true),duration+100);advance();}catch(error){finish(error);}
+ });
+}
 function prepareFullBodyReel(face){
  const box={x:0,y:0,w:600,h:1000};spriteGeometry=alignedGeometry(0,box);
  fullBodySprites=characters.map((_,index)=>{const canvas=document.createElement('canvas');canvas.width=600;canvas.height=1000;drawCharacter(canvas.getContext('2d'),index,face,0,0,600,1000);return canvas;});

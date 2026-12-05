@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+const source=['app.js','stage.js'].map(path=>fs.readFileSync(new URL(path,import.meta.url),'utf8')).join('\n');
+const hash=createHash('sha256').update(source).digest('hex').slice(0,12);
+const bundle='noel-magic-'+hash+'.js';
+fs.writeFileSync(new URL(bundle,import.meta.url),source);
+let html=fs.readFileSync(new URL('index.html',import.meta.url),'utf8');
+html=html.replace(/<script src="(?:app|stage)\.js[^"<>]*"><\/script>/g,'').replace(/<script src="noel-magic-[a-f0-9]+\.js"><\/script>/g,'');
+html=html.replace('</body>',`<script src="${bundle}"></script></body>`);
+const cssHash=createHash('sha256').update(fs.readFileSync(new URL('style.css',import.meta.url))).digest('hex').slice(0,12);
+html=html.replace(/href="style\.css[^"<>]*"/,`href="style.css?v=${cssHash}"`);
+fs.writeFileSync(new URL('index.html',import.meta.url),html);
+console.log('Built '+bundle);

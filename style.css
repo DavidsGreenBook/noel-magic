@@ -28,3 +28,8 @@
 .group-presentation{background:#071e20}.group-presentation header,.group-presentation .group-toolbar,.group-presentation .group-note{display:none!important}.group-presentation #group{padding:0;height:100dvh;min-height:0;background:#071e20;display:flex;align-items:center;justify-content:center}.group-presentation .group-scene{width:min(100vw,177.7778dvh);max-width:none;border-radius:0;box-shadow:none;margin:0}.group-presentation #groupExit{display:block;z-index:10}.group-presentation #groupExit[hidden]{display:none}
 @media(max-width:1100px){header .season{display:none}body.on-stage .season{display:none}.vcx-brand{gap:9px}.vcx-brand-name>span{font-size:23px}.nav{padding:10px 12px}.group-toolbar{align-items:flex-start}.group-actions{justify-content:flex-end}}
 @media(max-width:700px){.group-toolbar{flex-direction:column}.group-actions{justify-content:flex-start}.group-actions button{font-size:12px;padding:10px}.group-toolbar h1{font-size:28px}.group-page{padding:20px 12px}.group-note{font-size:12px}.group-presentation #group{padding:0}header{flex-wrap:wrap;height:auto;padding:14px;gap:12px}header nav{order:3;width:100%;justify-content:center}.nav,body.on-stage .nav{font-size:11px;padding:8px}.nav span{font-size:10px}.header-actions{margin-left:auto}}
+
+/* A single VCX logo is visible: header normally, stage when controls are hidden. */
+body:not(.presentation-mode) .vcx-stage-brand{display:none}
+.presentation-mode .vcx-stage-brand{display:flex}
+body:not(.presentation-mode) .stage-edition{margin-left:auto}
