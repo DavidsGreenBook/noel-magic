@@ -92,7 +92,7 @@ async function spin(){
  const p=selected();if(!p){toast('Thêm người sinh nhật trước nhé!');return;}
  if(!p.face){toast('Bạn cần lưu khuôn mặt trước khi biến hình.');switchTab('prepare');openEditor(p.id);return;}
  if(!artReady){toast('Bộ nhân vật đang tải. Chờ một chút nhé.');return;}
- spinning=true;stageMode='loading';closeRoster();$('#stage').classList.add('spinning');renderPeople();
+ document.activeElement?.blur();spinning=true;stageMode='loading';closeRoster();$('#stage').classList.add('spinning');renderPeople();
  try{
   stageFace=await loadImage(p.face);prepareFullBodyReel(stageFace);const index=chooseCharacter();stageMode='spinning';spinStarted=performance.now();
   const sequence=makeSequence(index);reelSequence=sequence;reelPosition=0;let last=-1,lastTickAt=-100,phase='';startRollAudio();$('#rollBadge').hidden=false;
