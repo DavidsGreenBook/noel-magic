@@ -1,0 +1,9 @@
+# Private event data and local exports
+Noel-Magic-backup*.json
+*backup*.json
+*.csv
+*.xlsx
+*.sqlite*
+photos/
+user-data/
+.DS_Store
