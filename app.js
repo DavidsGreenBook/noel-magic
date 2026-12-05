@@ -135,6 +135,7 @@ function groupLayout(count,W,H){
  const rows=count<=12?1:count<=30?2:Math.ceil(count/15),cols=Math.ceil(count/rows),top=H*.22,bottom=H*.94,rowH=(bottom-top)/rows,pad=W*.035;
  return Array.from({length:count},(_,i)=>{const row=Math.floor(i/cols),col=i%cols,inRow=Math.min(cols,count-row*cols),cell=(W-2*pad)/cols,start=(W-inRow*cell)/2;return{x:start+col*cell+cell*.03,y:top+row*rowH,w:cell*.94,h:rowH*.84,labelY:top+(row+1)*rowH-rowH*.06,labelWidth:cell*.96};});
 }
+function groupGeometry(index,box){const g=alignedGeometry(index,box),dy=box.y+box.h-g.y-g.h;g.y+=dy;g.anchorY+=dy;return g;}
 async function drawGroup(canvas,members){
  await Promise.all([atlasReady,vcxLogoReady]);const faces=await Promise.all(members.map(r=>loadImage(r.face).catch(()=>null)));
  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
@@ -149,7 +150,7 @@ async function drawGroup(canvas,members){
  if(!members.length){ctx.textAlign='center';ctx.font=`${H*.043}px Georgia`;ctx.fillStyle='#f3d499';ctx.fillText('Cả nhà đang chờ phép màu đầu tiên.',W/2,H*.49);ctx.font=`${H*.022}px Arial`;ctx.fillStyle='#becfbd';ctx.fillText('Quay nhân vật để cùng xuất hiện trên sân khấu này.',W/2,H*.56);return;}
  const boxes=groupLayout(members.length,W,H),rows=new Set(boxes.map(b=>b.y));
  for(const y of rows){const box=boxes.find(b=>b.y===y),floor=y+box.h;ctx.fillStyle='#e3c57b12';ctx.strokeStyle='#e3c57b44';ctx.beginPath();ctx.ellipse(W/2,floor,W*.45,H*.012,0,0,TAU);ctx.fill();ctx.stroke();}
- for(let i=0;i<members.length;i++){const b=boxes[i],r=members[i];drawCharacter(ctx,r.character,faces[i],b.x,b.y,b.w,b.h);ctx.textAlign='center';ctx.fillStyle='#fff1d5';ctx.font=`${Math.min(H*.024,b.w*.12)}px Arial`;fitText(ctx,r.name,b.labelWidth);ctx.fillText(r.name,b.x+b.w/2,b.labelY);}
+ for(let i=0;i<members.length;i++){const b=boxes[i],r=members[i];const g=groupGeometry(r.character,b);drawBody(ctx,r.character,g);drawFace(ctx,faces[i],g);ctx.textAlign='center';ctx.fillStyle='#fff1d5';ctx.font=`${Math.min(H*.024,b.w*.12)}px Arial`;fitText(ctx,r.name,b.labelWidth);ctx.fillText(r.name,b.x+b.w/2,b.labelY);}
  ctx.textAlign='center';ctx.fillStyle='#b5bda7';ctx.font=`${H*.016}px Arial`;ctx.fillText('MỖI NGƯỜI MỘT PHIÊN BẢN · CÙNG NHAU MỘT MÙA NOEL',W/2,H*.975);
 }
 let groupRenderVersion=0;
