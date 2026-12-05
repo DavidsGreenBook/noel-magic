@@ -1,10 +1,10 @@
-# Noel Magic · Team Review
+# VCX's Noel Magic · Team Review
 
-Ứng dụng sinh nhật tháng 12 cho 26 người, chạy trên laptop và chiếu lên màn hình lớn. Các nhân vật Noel toàn thân đã ghép mặt lướt ngang theo kiểu mở hòm CS:GO, giảm tốc rồi dừng ở nhân vật ngẫu nhiên; confetti và pháo hoa bung khi chốt kết quả.
+VCX's Noel Magic là ứng dụng sinh nhật tháng 12 cho 26 người, chạy trên laptop và chiếu lên màn hình lớn. Các nhân vật Noel toàn thân đã ghép mặt lướt ngang theo kiểu mở hòm CS:GO, giảm tốc rồi dừng ở nhân vật ngẫu nhiên; âm thanh tăng tốc và tiếng khóa kết quả, nhân vật bật lên cùng confetti và pháo hoa khi dừng. Logo và tên VCX xuất hiện cả khi ẩn điều khiển.
 
 ## Thử nhanh
 
-Mở link GitHub Pages trong mục **About** của repo. Dùng một trong 6 người chơi mẫu, nhấn **Enter** để quay. Nhịp đầu khoảng 80 lượt nhân vật/giây; tổng lượt 3,4 giây. Không cần đăng nhập, khóa API hoặc cài đặt phần mềm.
+Mở link GitHub Pages trong mục **About** của repo. Dùng một trong 6 người chơi mẫu, nhấn **Enter** để quay. Nhịp đầu khoảng 120 lượt nhân vật/giây, duy trì 1,8 giây rồi hãm trong 1 giây; tổng lượt 2,8 giây. Không cần đăng nhập, khóa API hoặc cài đặt phần mềm.
 
 **Phím thao tác:** Enter = bắt đầu · N = người tiếp theo · H = ẩn/hiện điều khiển BTC · F = toàn màn hình.
 
@@ -50,6 +50,7 @@ node checks.mjs
 - `index.html`, `style.css`: giao diện sân khấu, chuẩn bị, bộ sưu tập.
 - `app.js`: danh sách, căn mặt, lưu cục bộ, chọn ngẫu nhiên và xuất ảnh.
 - `stage.js`: dải nhân vật toàn thân, giảm tốc, confetti và phím điều khiển.
+- `vcx-logo.webp`: logo Viettel Customer Service do BTC cung cấp, hiển thị trên nền trắng trong header, chế độ trình chiếu và ảnh kỷ niệm.
 - `fullbody-v2.webp`: atlas 8 nhân vật Noel toàn thân, tạo bằng công cụ tạo ảnh.
 - `checks.mjs`: CSV, tên tiếng Việt, căn toàn thân, chu kỳ 26 lượt, đồng bộ vị trí dải quay/kết quả, giảm tốc, confetti và bản sao dữ liệu.
 
