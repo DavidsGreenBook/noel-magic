@@ -21,3 +21,8 @@ Prompt 1: isolate/recreate only the smiling full-body Santa on the right of the 
 Prompt 2: preserve subject exactly and remove all surrounding haze, glow, rays and fog, leave transparent pixels outside the silhouette; retain full clothes and accessories without cropping.
 
 Ảnh RGBA được sao chép nguyên tệp vào repo; không sửa bằng script. CSS object-fit contain giữ toàn ảnh; chân dung nền có mặt nạ elip mờ bốn cạnh. Các tài nguyên cũ stage-crimson.png, roll-fast.mp4, VCX logo và font Noto được dùng lại theo ASSETS.md / FONT-LICENSE.txt.
+
+## Correction: contact and lettering
+The Santa source is 1024×1536. Sole anchor (454,1489) maps to podium top (1355,891) at display height 900. characterPlacement calculates image origin and transform pivot from those coordinates, so transparent padding does not move the standing point. Future costumes need their own source dimensions and sole anchor, with the same podium landing point. The steady state no longer translates the feet up and down. Two soft contact shadows sit on the top surface. Full-body visible silhouette stays within the stage.
+
+Removed bitmap VCX logo from this review, set the entire wordmark in italic serif, and brightened the name and supporting text to ivory/light gold. Main event application is unaffected.

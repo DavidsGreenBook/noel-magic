@@ -2,6 +2,12 @@
 const $=s=>document.querySelector(s),frame=$('#frame'),light=$('#light').getContext('2d'),party=$('#party').getContext('2d'),video=$('#roll');
 let runId=0,mode='idle',started=performance.now(),revealAt=0,raf=0,ready=false,sound=true,volume=.5,soft=matchMedia('(prefers-reduced-motion:reduce)').matches,audio=null,particles=[],burstIndex=0,last=0;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>a+Math.random()*(b-a),colors=['#ffdf8b','#fff3d1','#d89e46','#ef4e61','#ffeab5'];
+// Author each costume's sole anchor in source pixels, independently from its face.
+// The landing point is on the snow-covered TOP of this stage, in 1920x1080 coordinates.
+const santaPlacement={sourceWidth:1024,sourceHeight:1536,soleX:454,soleY:1489,displayHeight:900,landingX:1355,landingY:891};
+function characterPlacement(c){const scale=c.displayHeight/c.sourceHeight;return{left:c.landingX-c.soleX*scale,top:c.landingY-c.soleY*scale,width:c.sourceWidth*scale,height:c.displayHeight,originX:c.soleX/c.sourceWidth*100,originY:c.soleY/c.sourceHeight*100};}
+function placeCharacter(c){const g=characterPlacement(c),hero=$('.hero');for(const key of ['left','top','width','height'])hero.style[key]=g[key]+'px';hero.style.transformOrigin=g.originX+'% '+g.originY+'%';const shadow=$('.contact-shadow');shadow.style.left=(c.landingX-210)+'px';shadow.style.top=(c.landingY-12)+'px';}
+placeCharacter(santaPlacement);
 function fit(){frame.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));}addEventListener('resize',fit);fit();
 function tone(f,d=.25,v=.06,type='sine',delay=0){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(Math.max(.0001,v*volume),t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d);}catch{}}
 function impact(){tone(65,.65,.22);[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,1.2,.06,'sine',i*.09));}
