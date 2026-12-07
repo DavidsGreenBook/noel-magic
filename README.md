@@ -50,3 +50,7 @@ Bản V2 đã kiểm tra trực tiếp trên Chrome: roll → reveal → ngườ
 ## Cập nhật V3
 
 Font Noto Serif Display / Noto Sans nhúng cục bộ với bộ ký tự tiếng Việt và dấu tổ hợp; không phụ thuộc font máy. Chân dung nền dùng mặt nạ elip mềm ở cả bốn cạnh. Màn kết quả thêm quỹ đạo ánh sáng, hạt vàng và dấu nhấn. Giới hạn Canvas tối đa Full HD, đoạn roll nhanh phát video dựng sẵn để giảm tải. `render-roll.cjs` tạo lại video bằng @napi-rs/canvas và ffmpeg (chỉ lúc phát triển). Font theo giấy phép OFL trong `FONT-LICENSE.txt`.
+
+## Motion review Hoàng Nam
+
+[Mở mẫu Hoàng Nam – Ông già Noel](https://davidsgreenbook.github.io/noel-magic/motion-review.html). Enter chạy từ đầu; Esc mở bảng BTC, phát lại, xem ngay kết quả, âm lượng và chế độ nhẹ. Đây là mẫu cố định để duyệt nghệ thuật trước khi nhân rộng, không thực hiện bốc thăm hoặc ghi dữ liệu sự kiện. Xem [MOTION_REVIEW.md](MOTION_REVIEW.md).
