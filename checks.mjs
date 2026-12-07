@@ -35,7 +35,12 @@ assert.equal(await run(`(async()=>{const rig=animationRig(),seen=[],p=animateRol
 assert.equal(await run(`(async()=>{const rig=animationRig(),seen=[],p=animateRoll((elapsed,progress)=>seen.push(progress),rig.options);rig.deadline();await p;return seen.at(-1)===1&&rig.pending()===0;})()`),true);
 await assert.rejects(run(`(async()=>{const rig=animationRig(),p=animateRoll(elapsed=>{if(elapsed>0)throw new Error('frame failure')},rig.options);rig.tick(20);try{await p}catch(error){if(rig.pending()!==0)throw new Error('callbacks leaked');throw error}})()`),/frame failure/);
 assert.equal(run(`[-10,NaN,0,.5,1,10].every(t=>{const p=reelPositionAt(t,60,false);return Number.isFinite(p)&&p>=0&&p<=60;})`),true);
+assert.equal(run(`validateBackup({format:'noel-magic-v1',state:{people:[],results:[],settings:{volume:10}}}).settings.volume`),1);
+assert.equal(run(`validateBackup({format:'noel-magic-v1',state:{people:[],results:[],settings:{}}}).settings.volume`),.5);
+assert.equal(run(`REVEAL_DURATION`),1500);
 const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'DOM identifiers must stay unique');
+assert.match(html,/id="hostConsole"[^>]*hidden/);assert.match(html,/class="on-stage cinematic"/);
 const scripts=[...html.matchAll(/<script src="([^"<>]+)"/g)].map(m=>m[1]);assert.equal(scripts.length,1);assert.match(scripts[0],/^noel-magic-[a-f0-9]{12}\.js$/);
 assert.equal(fs.readFileSync(new URL(scripts[0],import.meta.url),'utf8'),fs.readFileSync(new URL('app.js',import.meta.url),'utf8')+'\n'+fs.readFileSync(new URL('stage.js',import.meta.url),'utf8'));
 console.log('Passed: callback error recovery, stalled-RAF deadline, monotonic animation clock, atomic script bundle, CSV, names, full-body bounds, fair 26-person cycles, 68-card winner placement, exact cubic-bezier, border synchronization, randomized landing, reduced motion, sprite alignment, confetti, backup round-trip, latest-per-person group and 26-person stage layout.');

@@ -1,46 +1,34 @@
-# VCX's Noel Magic · Team Review
+# VCX's Noel Magic · V2
 
-VCX's Noel Magic là ứng dụng sinh nhật tháng 12 cho 26 người, chạy trên laptop và chiếu lên màn hình lớn. Các nhân vật Noel toàn thân đã ghép mặt lướt ngang theo kiểu mở hòm CS:GO, giảm tốc rồi dừng ở nhân vật ngẫu nhiên; âm thanh tăng tốc và tiếng khóa kết quả, nhân vật bật lên cùng confetti và pháo hoa khi dừng. Logo và tên VCX xuất hiện cả khi ẩn điều khiển.
+Sân khấu sinh nhật tháng 12 cho 26 người, dùng trên laptop và màn hình lớn.
 
-## Thử nhanh
+**Bản review:** https://davidsgreenbook.github.io/noel-magic/
 
-Mở link GitHub Pages trong mục **About** của repo. Dùng một trong 6 người chơi mẫu, nhấn **Enter** để quay. Mỗi lượt kéo dài 6 giây: dải 68 ô trượt từ phải sang trái theo cubic-bezier(0.1, 0.9, 0.2, 1), chạy nhanh rồi chậm dần ở các ô cuối. Kết quả được chọn một lần trước khi chạy và đặt ở ô số 60; điểm dừng lệch ngẫu nhiên ±38% bề rộng ô, luôn nằm trong ô trúng. Tiếng tick bám ranh giới ô đi qua vạch chọn (gộp khi vượt nhịp khung hình). Không cần đăng nhập, khóa API hoặc cài đặt phần mềm.
+## Trải nghiệm V2
 
-**Phím thao tác:** Enter = bắt đầu · N = người tiếp theo · H = ẩn/hiện điều khiển BTC · F = toàn màn hình · G = ảnh tập thể.
+- **Chào đón:** chân dung và tên người được chọn trên sân khấu đỏ, tuyết và ánh vàng. Không lộ trước trang phục.
+- **Roll 6 giây:** 68 nhân vật toàn thân trượt nhanh từ phải sang trái, giảm tốc theo `cubic-bezier(.1,.9,.2,1)`. Kết quả chọn trước, đặt ở index 60, điểm dừng lệch ngẫu nhiên tối đa 38% trong ô trúng. Tick theo ranh giới ô.
+- **Reveal 1,5 giây:** nhân vật trúng di chuyển sang bục bên phải; chân dung cùng trang phục phóng lớn mờ bên trái, tên người chơi nổi bật, dải sáng và confetti hai bên. Màn hình giữ nguyên để chụp ảnh.
+- **Tập thể:** kết quả mới nhất của mỗi người cùng đứng trên hai tầng tuyết. 26 người chia hai hàng 13, có tên dưới chân, hiệu ứng xuất hiện theo hàng và tải PNG 4K.
 
-## Nội dung cần team review
+Sân khấu ẩn thanh điều hướng và bảng thao tác, chỉ giữ một logo VCX. **Esc** mở bảng BTC; **Enter** roll, **N** người tiếp theo, **G** tập thể, **F** toàn màn hình. Bảng BTC có chọn người, lưu ảnh, âm lượng, bật/tắt âm thanh và phát lại reveal. Nhạc nền, âm roll và tiếng kết quả là âm tổng hợp trong trình duyệt; âm thanh bắt đầu sau thao tác người dùng. Hiệu ứng nhẹ tôn trọng thiết lập giảm chuyển động.
 
-- Cảm giác lướt ngang toàn thân, tốc độ đầu và nhịp hãm ở cuối.
-- Vị trí mặt trên cả 8 nhân vật, độ rõ khi chiếu màn hình lớn.
-- Confetti, pháo hoa, âm thanh và màn chúc mừng.
-- Luồng chọn người, nhập danh sách, tải/căn ảnh và chuyển người tiếp theo.
-- Tải ảnh kỷ niệm từng người và sân khấu **Ảnh tập thể**: mọi nhân vật đứng chung, có tên và logo VCX.
-- Ảnh tập thể dùng kết quả mới nhất cho mỗi người; 26 người xếp thành 2 hàng. Có trình chiếu và tải PNG 4K (3840 × 2160). Bộ sưu tập vẫn lưu mọi lượt quay.
+## Chuẩn bị sự kiện
 
-Có thể ghi góp ý tại tab **Issues**, kèm trình duyệt, kích thước màn hình và thao tác tái hiện nếu gặp lỗi.
+1. Nhấn Esc → **Chuẩn bị**. Nhập tên từng người, dán danh sách hoặc nhập CSV (cột tên đầu tiên).
+2. Tải ảnh nhìn thẳng đủ sáng. Kéo, phóng to, xoay để mặt vừa elip; xem trước cả 8 trang phục và **Lưu khuôn mặt**. Tự căn chỉ có trên trình duyệt hỗ trợ FaceDetector; vẫn có căn thủ công.
+3. Tắt người chơi mẫu; kiểm tra đủ 26 khuôn mặt thật. Hạn chế lặp dùng hết 8 trang phục rồi mở chu kỳ mới, phân bổ 26 lượt thành 3–4 lần mỗi nhân vật.
+4. Xuất bản sao để chuyển sang laptop trình chiếu. Thử âm lượng và toàn màn hình trước sự kiện.
 
-## Chuẩn bị danh sách thật
-
-1. Vào **Chuẩn bị**. Thêm tên từng người, dán danh sách mỗi dòng một tên, hoặc nhập CSV với tên ở cột đầu.
-2. Chọn người, tải ảnh nhìn thẳng, kéo/phóng to/xoay để mặt vừa elip rồi **Lưu khuôn mặt**. Có xem trước trên cả 8 nhân vật. Tự nhận diện chỉ hoạt động khi trình duyệt hỗ trợ FaceDetector; luôn có căn thủ công.
-3. Tắt **Hiện người chơi mẫu**. Kiểm tra đủ 26 khuôn mặt đã sẵn sàng. Bật **Hạn chế lặp nhân vật** để dùng hết 8 nhân vật rồi tự bắt đầu chu kỳ mới.
-4. **Xuất bản sao / Khôi phục** để chuyển dữ liệu sang laptop trình chiếu.
+Người chơi mẫu dùng hai chân dung AI hư cấu. Chưa có bộ ảnh 26 nhân sự thật nên cần căn và duyệt các ảnh thật trước sự kiện. Ghép hiện tại là ảnh 2D theo elip có mép mềm trên trang phục kết xuất sẵn; không phải hoán đổi mặt bằng mô hình AI. Chuyển động là các lớp 2.5D, không phải mô hình có xương.
 
 ## Dữ liệu
 
-Repo chỉ có mã nguồn, nhân vật 3D minh họa và người chơi mẫu, không có ảnh hay danh sách nhân sự thật. Ảnh người dùng được xử lý trong trình duyệt và lưu cục bộ bằng IndexedDB, không tải lên máy chủ. Mỗi máy/trình duyệt có dữ liệu riêng; dữ liệu của bản GitHub Pages độc lập với bản ChatGPT Site do khác địa chỉ. Muốn chuyển dữ liệu, xuất bản sao từ bản cũ rồi khôi phục ở bản này.
+Ảnh, tên và kết quả lưu cục bộ bằng IndexedDB `noel-magic-v1`, không gửi lên máy chủ. Tương thích bản sao V1. Mỗi trình duyệt/địa chỉ có dữ liệu riêng. Repo không chứa ảnh nhân sự thật hoặc bản sao sự kiện. Nhập lại bản sao khi chuyển máy; sao lưu trước khi xóa dữ liệu trình duyệt.
 
-Không đưa ảnh nhân sự hoặc bản sao JSON lên repo công khai. Sao lưu trước khi xóa dữ liệu trình duyệt.
+## Mã nguồn và kiểm tra
 
-## Mã nguồn và chạy cục bộ
-
-HTML/CSS/Canvas/JavaScript thuần, không cần build hoặc thư viện ngoài. Các đường dẫn tài nguyên tương đối, tương thích GitHub Pages tại thư mục gốc của nhánh `main`. Có `.nojekyll` để dùng trực tiếp tệp tĩnh.
-
-```sh
-python -m http.server 8080
-```
-
-Mở `http://localhost:8080`. Kiểm tra:
+HTML/CSS/Canvas/JavaScript thuần, không thư viện ngoài. GitHub Pages phục vụ thư mục gốc nhánh main. Mỗi thay đổi mã phải chạy build để tạo bundle có hash, tránh tải lẫn các phiên bản.
 
 ```sh
 node build.mjs
@@ -49,15 +37,12 @@ node --check stage.js
 node checks.mjs
 ```
 
-- `index.html`, `style.css`: giao diện sân khấu, chuẩn bị, bộ sưu tập.
-- `app.js`: danh sách, căn mặt, lưu cục bộ, chọn ngẫu nhiên và xuất ảnh.
-- `stage.js`: dải nhân vật toàn thân, giảm tốc, confetti và phím điều khiển.
-- `vcx-logo.webp`: logo Viettel Customer Service do BTC cung cấp, hiển thị trên nền trắng trong header, chế độ trình chiếu và ảnh kỷ niệm.
-- `fullbody-v2.webp`: atlas 8 nhân vật Noel toàn thân, tạo bằng công cụ tạo ảnh.
-- `checks.mjs`: CSV, tên tiếng Việt, căn toàn thân, chu kỳ 26 lượt, đồng bộ vị trí dải quay/kết quả, giảm tốc, confetti và bản sao dữ liệu.
+Kiểm tra gồm đường cong giảm tốc, đồng bộ tick/vị trí ô, điểm dừng ngẫu nhiên, 26 lượt không lặp trong chu kỳ, hình học toàn thân, bản sao cũ, bố cục tập thể, callback lỗi và RAF bị trì hoãn. Có thời hạn hoàn tất dự phòng, tránh khóa trạng thái roll. Khi đang roll hoặc reveal, không cho chuyển người hoặc ghi lượt thứ hai.
 
-Ghép ảnh 2D theo elip trên nhân vật 3D đã kết xuất, không phải mô hình hoán đổi khuôn mặt AI hoặc mô hình 3D có thể điều khiển xương.
+Bản V2 đã kiểm tra trực tiếp trên Chrome: roll → reveal → người tiếp theo, bảng BTC, xem trước mặt, sân khấu 26 người và tải ảnh tập thể 4K. Hiệu năng thực tế và âm lượng cần thử trên laptop/loa trình chiếu.
 
-### Sửa lỗi roll bị đứng
-
-Animation dùng cùng một đồng hồ, giới hạn tiến độ trong 0–1 và luôn giải phóng trạng thái quay nếu callback phát sinh lỗi. Có mốc hoàn tất dự phòng khi RAF bị trì hoãn. Mã app và sân khấu được đóng gói thành một tệp có tên theo hash để trình duyệt không tải lẫn hai phiên bản; chạy `node build.mjs` sau khi sửa mã. Chỉ hiển thị logo VCX ở header, chuyển sang logo sân khấu khi ẩn điều khiển.
+- `app.js`: dữ liệu, ảnh, căn mặt, chọn kết quả, xuất ảnh và tập thể.
+- `stage.js`: sân khấu, animation, các lớp hình, âm nền và confetti.
+- `index.html`, `style.css`: giao diện sân khấu và hậu trường.
+- `costumes-v2.png`, `stage-crimson.png`, `demo-portraits.png`: tài nguyên V2; xem [ASSETS.md](ASSETS.md).
+- `vcx-logo.webp`: logo BTC cung cấp, giữ nguyên nội dung.
