@@ -1,4 +1,5 @@
 'use strict';
+// V6 release: lobby-first event flow, packaged as one verified bundle.
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const TAU=Math.PI*2;
 const characters=[
