@@ -1,8 +1,10 @@
 # VCX’s Noel Magic · Event flow V5
 
-[Open event application](https://davidsgreenbook.github.io/noel-magic/?v=5)
+[Open event application](https://davidsgreenbook.github.io/noel-magic/?v=5.1)
 
 Luồng đã tích hợp: chọn người → Enter roll → nhân vật ghép mặt và lời chúc → lưu ảnh → N người tiếp theo → bộ sưu tập/ảnh tập thể. Bản pilot mở hai nhân vật Santa và Yêu tinh để duyệt chất lượng cá nhân hóa trước khi mở thêm sáu nhân vật.
+
+V5.1 khôi phục video roll của bản mẫu Hoàng Nam: 3,6 giây ở tốc độ 1,05×, chuyển thẳng sang reveal. Chọn tên chỉ mở màn chờ; Enter luôn phát đủ roll và reveal, kể cả kết quả cũ.
 
 Esc mở bảng BTC; Chuẩn bị để nhập danh sách/ảnh và lời chúc riêng. Enter với người đã có kết quả sẽ trình chiếu lại, không quay thêm. Muốn quay lại, dùng nút riêng và xác nhận. Bộ sưu tập giữ mọi lượt; tập thể dùng lượt mới nhất mỗi người. Dữ liệu cũ và bản sao V1 vẫn đọc được. Ảnh cá nhân xuất Full HD, tập thể xuất 4K.
 
