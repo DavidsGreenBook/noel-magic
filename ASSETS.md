@@ -19,3 +19,6 @@ Tạo ngày 07/12/2026 bằng công cụ tạo ảnh. Không sinh ảnh hoặc g
 
 ## V3 video và font
 `roll-fast.mp4`: video H.264 1280×720 / 60 fps, dựng từ các trang phục sẵn có bằng `render-roll.cjs`; các mặt dấu hỏi là hiệu ứng bí mật dùng chung, không phải kết quả. Đoạn cuối và reveal mới ghép mặt người chơi. Font Noto Serif Display Bold/Italic và Noto Sans được nhúng thành WOFF, giữ Latin, Vietnamese và combining marks; giấy phép kèm `FONT-LICENSE.txt`.
+
+## V6 lobby
+`lobby-hall-v6.png`: original generated crimson Christmas ballroom background with a central gilded portal and empty side walls; no text or people. All participant names are rendered by the app. Created with the built-in image generation tool for this project.

@@ -1,3 +1,15 @@
+# VCX’s Noel Magic · V6 — Đại sảnh phép màu
+
+[Open V6](https://davidsgreenbook.github.io/noel-magic/?v=6)
+
+Mở trang ở lobby, 26 bảng tên chia hai bên cổng ánh sáng. Chọn tên → chuyển cảnh → sân khấu riêng không có chân dung thô → Enter phát motion dùng chung → reveal ghép mặt và lời chúc → N/L về lobby. Người đã có kết quả vẫn phát đủ motion/reveal với đúng kết quả cũ; chỉ “Quay kết quả mới” mới random thêm. Esc mở điều khiển BTC để nhập danh sách, ảnh, lời chúc, tải ảnh và mở tập thể.
+
+Tập thể dùng ba tầng 9–8–9 cho 26 người, giữ đủ trang phục, neo chân trên mặt bục, bóng tiếp xúc, tên trên viền vàng. Vị trí chưa có kết quả hiện ngôi sao, không tạo người hoặc kết quả giả. Ảnh cá nhân Full HD, tập thể 4K. Bộ nhân vật đang thử vẫn mở Santa và Yêu tinh; sáu bộ cũ chỉ dành cho lịch sử đã lưu.
+
+Danh sách thực tế và dữ liệu cũ được giữ nguyên. Khi chưa nhập đủ người, ô “Khách sinh nhật” chỉ là chỗ dành sẵn và không bấm được. Dữ liệu tên/ảnh mẫu có nhãn riêng. Trên 26 vị trí sẽ có phân trang. Xem [EVENT_FLOW_V6.md](EVENT_FLOW_V6.md).
+
+---
+
 # VCX’s Noel Magic · Event flow V5
 
 [Open event application](https://davidsgreenbook.github.io/noel-magic/?v=5.2)

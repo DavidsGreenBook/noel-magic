@@ -27,7 +27,7 @@ assert.equal(run(`validateBackup({format:'noel-magic-v1',state:{people:[],result
 assert.throws(()=>run(`validateBackup({format:'noel-magic-v1',state:{people:[],results:[{id:'x',name:'A',character:99,face:'data:image/png;base64,AA=='}]}})`));
 assert.equal(run(`(()=>{const people=makeDemos(),r={id:'result1',name:people[0].name,personId:people[0].id,face:people[0].face,character:0};return validateBackup({format:'noel-magic-v1',state:{people,results:[r],settings:{}}}).results.length})()`),1);
 assert.equal(run(`(()=>{const a={id:'a',personId:'p1',character:0},b={id:'b',personId:'p2',character:1},c={id:'c',personId:'p1',character:7};const r=groupMembers([a,b,c]);return r.length===2&&r[0]===c&&r[1]===b;})()`),true);
-assert.equal(run(`(()=>{for(const count of[0,1,6,12,13,26,30,60]){const boxes=groupLayout(count,1920,1080);if(boxes.length!==count)return false;for(let i=0;i<boxes.length;i++){const b=boxes[i];if(b.x<0||b.x+b.w>1920||b.y<200||b.y+b.h>=b.labelY||b.labelY>1080*.94)return false;for(let j=0;j<i;j++){const a=boxes[j];if(a.y===b.y&&a.x+a.w>b.x)return false;}}}return new Set(groupLayout(26,1920,1080).map(b=>b.y)).size===2;})()`),true);
+assert.equal(run(`(()=>{for(const count of[0,1,6,12,13,26,30,60]){const boxes=groupLayout(count,1920,1080);if(boxes.length!==count)return false;for(let i=0;i<boxes.length;i++){const b=boxes[i];if(b.x<0||b.x+b.w>1920||b.y<200||b.y+b.h>=b.labelY||b.labelY>1080*.94)return false;for(let j=0;j<i;j++){const a=boxes[j];if(a.y===b.y&&a.x+a.w>b.x)return false;}}}return new Set(groupLayout(26,1920,1080).map(b=>b.row)).size===3;})()`),true);
 assert.equal(run(`groupLayout(26,1920,1080).every(b=>characters.every((_,i)=>{const g=groupGeometry(i,b),m=costumeArt[i],foot=m?g.y+m.sole[1]/m.height*g.h:g.y+g.h;return Math.abs(foot-b.y-b.h)<.0001&&g.y>=b.y-.0001&&g.x>=b.x-.0001&&g.x+g.w<=b.x+b.w+.0001;}))`),true);
 // Exercise the asynchronous controller, including the failure that used to strand spinning=true.
 run(`function animationRig(){let clock=100,id=0;const frames=new Map(),timers=new Map();return{options:{now:()=>clock,requestFrame:f=>{frames.set(++id,f);return id},cancelFrame:id=>frames.delete(id),scheduleTimeout:f=>{timers.set(++id,f);return id},cancelTimeout:id=>timers.delete(id)},tick(ms){clock=100+ms;const entry=frames.entries().next().value;if(entry){frames.delete(entry[0]);entry[1](-900000)}},deadline(){const entry=timers.entries().next().value;if(entry){timers.delete(entry[0]);entry[1]()}},pending(){return frames.size+timers.size}}}`);
@@ -40,6 +40,11 @@ assert.equal(run(`costumeArt.every((m,i)=>{const g=heroGeometry(i,1920,1080);ret
 assert.equal(run(`validateBackup({format:'noel-magic-v1',state:{people:[],results:[],settings:{}}}).settings.volume`),.5);
 assert.equal(run(`REVEAL_DURATION`),2200);
 assert.equal(run(`(()=>{for(let k=0;k<8;k++){const r=makeReelSpin(k);if(reelPositionAt(.72,r.position,false)!==56||reelPositionAt(1,r.position,false)!==r.position)return false;}return true})()`),true);
+// Lobby slots never invent selectable people; 26 guests fit 13 per wing.
+assert.equal(run(`(()=>{const p=makeDemos(),slots=lobbyEntries(p,26);return slots.length===26&&slots.filter(s=>s.person).length===6&&slots.slice(6).every(s=>s.person===null)&&new Set(slots.map(s=>s.name)).size===26})()`),true);
+assert.equal(run(`lobbyEntries(Array.from({length:31},(_,i)=>({id:'p'+i,name:'Khách '+i})),26).length`),31);
+assert.equal(run(`JSON.stringify([0,1,2].map(row=>groupLayout(26,1920,1080).filter(b=>b.row===row).length))`),'[9,8,9]');
+assert.equal(run(`(()=>{const backup=state;state={...state,people:[{id:'a',name:'An'},{id:'b',name:'Bình'}],settings:{showDemo:true,targetCount:26}};const r={personId:'a',name:'An',character:0},slots=groupSlots([r]);state=backup;return slots.length===26&&slots[0].result===r&&slots[1].name==='Bình'&&slots[1].result===null&&slots.slice(2).every(s=>!s.result&&!s.name)})()`),true);
 // Exercise the real event orchestration with media/rendering stubs: saved results
 // must run the full presentation without changing draw history or costume cycles.
 const flowNodes=new Map();
@@ -88,7 +93,7 @@ assert.equal(run('SAMPLE_ROLL_DURATION'),3600);
 const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'DOM identifiers must stay unique');
 assert.match(html,/id="rollVideo" src="roll-fast\.mp4"/);
-assert.match(html,/id="hostConsole"[^>]*hidden/);assert.match(html,/class="on-stage cinematic"/);
+assert.match(html,/id="hostConsole"[^>]*hidden/);assert.match(html,/class="on-lobby cinematic"/);
 const scripts=[...html.matchAll(/<script src="([^"<>]+)"/g)].map(m=>m[1]);assert.equal(scripts.length,1);assert.match(scripts[0],/^noel-magic-[a-f0-9]{12}\.js$/);
 assert.equal(fs.readFileSync(new URL(scripts[0],import.meta.url),'utf8'),fs.readFileSync(new URL('app.js',import.meta.url),'utf8')+'\n'+fs.readFileSync(new URL('stage.js',import.meta.url),'utf8'));
 console.log('Passed: full saved-result roll/reveal, unchanged replay history/cycle/snapshots, explicit reroll, duplicate-trigger lock, mandatory shared movie, media-progress gate, stall recovery without new draw, soft-preference playback, callback error recovery, stalled-RAF deadline, monotonic animation clock, atomic script bundle, CSV, names, full-body bounds, fair 26-person cycles, 68-card winner placement, exact cubic-bezier, border synchronization, randomized landing, reduced motion, sprite alignment, confetti, backup round-trip, latest-per-person group and 26-person stage layout.');
