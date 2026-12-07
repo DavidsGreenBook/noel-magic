@@ -70,3 +70,19 @@ body.cinematic #group{max-width:none;width:100vw;height:100dvh;min-height:0;padd
 @media(max-width:900px){.cinema-brand{gap:10px}.cinema-brand .vcx-logo-plaque{width:86px;height:33px}.cinema-brand .vcx-logo-plaque img{width:112px;height:112px}.cinema-start{font-size:11px;padding:10px 13px;gap:10px}.cinema-copy{left:51%;width:44%}#stageEyebrow{letter-spacing:1.4px}.cinema-signature{font-size:7px;letter-spacing:2px}body.cinematic #stage.revealed #stageEyebrow{margin-bottom:10px}.host-console{padding:20px}}
 @media(max-aspect-ratio:1/1){.cinema-brand{top:3%;left:5%}.cinema-copy{top:57%;left:8%;width:84%}body.cinematic #selectedName{font-size:clamp(40px,10vw,70px)}body.cinematic #stageCharacterTitle{font-size:24px}.cinema-start{margin-top:6px}body.cinematic #stage.revealed .cinema-copy{left:6%;width:58%;top:71%}body.cinematic #stage.revealed #selectedName{font-size:clamp(24px,6vw,52px)}body.cinematic #stage.revealed #stageCharacterTitle{font-size:20px}body.cinematic #stage.revealed #stageEyebrow{font-size:8px;letter-spacing:1px}.cinema-brand>span:last-child{font-size:16px}.cinema-roll-caption{font-size:9px;letter-spacing:2px}.btc-toggle{right:10px;bottom:10px}.host-console{right:10px;top:10px;bottom:10px;max-width:calc(100vw - 20px)}}
 @media(prefers-reduced-motion:reduce){.cinema-roll-caption,body.cinematic #stage.revealed #selectedName,body.cinematic #stage.revealed #stageCharacterTitle,body.cinematic #stage.revealing #stageEyebrow{animation:none}}
+
+/* V3: locally hosted Vietnamese glyphs, cinematic award type and video cruise. */
+@font-face{font-family:'Magic Display';src:url('display-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Magic Display';src:url('display-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:'Magic Sans';src:url('sans.woff') format('woff');font-weight:100 900;font-style:normal;font-display:block}
+body.cinematic{font-family:'Magic Sans',sans-serif}body.cinematic h1,body.cinematic h2,.console-title h2,.cinema-brand>span:last-child{font-family:'Magic Display',serif}
+body.cinematic #selectedName{font-family:'Magic Display',serif;font-weight:700;letter-spacing:-.035em;line-height:1.25;padding:.1em 0;overflow:visible}
+body.cinematic #stageCharacterTitle{font-family:'Magic Display',serif;font-weight:400;font-style:italic;line-height:1.5;padding:.08em 0}
+body.cinematic #stage.revealed .cinema-copy{top:61%;width:48%}body.cinematic #stage.revealed #selectedName{font-size:clamp(38px,5.5vw,106px);line-height:1.25;margin-bottom:0;background:linear-gradient(110deg,#fff2ce 5%,#ffda91 50%,#efbb71);background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+body.cinematic #stage.revealed #stageCharacterTitle{font-size:clamp(23px,2.5vw,46px);margin-top:0}
+#stageEyebrow,.cinema-roll-caption{font-family:'Magic Sans',sans-serif;font-weight:400;line-height:1.8}
+.showcase-seal{display:none}#stage.revealed .showcase-seal{display:flex;align-items:center;gap:14px;font:9px 'Magic Sans',sans-serif;letter-spacing:2.5px;color:#e8bd79;margin-top:18px;animation:cinemaName 1s .7s both}.showcase-seal span{font-size:17px;color:#ffe7af}
+#rollVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}.cinema-copy,.cinema-brand,.cinema-roll-caption,.cinema-signature{z-index:3}
+#stage.roll-handoff:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,#fff2cc,#ffc57155,transparent 75%);animation:handoffFlash .24s ease-out both}
+@keyframes handoffFlash{from{opacity:.8}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#stage.roll-handoff:after{animation:none;display:none}#stage.revealed .showcase-seal{animation:none}}

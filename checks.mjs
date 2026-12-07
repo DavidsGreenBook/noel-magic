@@ -15,7 +15,7 @@ assert.equal(run(`(()=>{const counts=Array(8).fill(0);state.settings.noRepeat=tr
 assert.equal(run(`(()=>{let left=false,right=false;for(let i=0;i<400;i++){const target=i%8,r=makeReelSpin(target);if(r.cards.length!==68||r.winningIndex!==60||r.cards[60].index!==target||Math.round(r.position)!==60||Math.abs(r.landingOffset)>.38)return false;left||=r.landingOffset<-.1;right||=r.landingOffset>.1;for(let ms=0;ms<=SPIN_DURATION;ms+=37){const p=reelPositionAt(ms/SPIN_DURATION,r.position,false);let border=0;while(border+1<r.cards.length&&r.cards[border+1].at<=ms)border++;if(Math.round(p)!==border)return false;}if(r.cards[59].index===target||r.cards[61].index===target)return false;}return left&&right;})()`),true);
 // Independently calculated reference values verify the bezier x inversion.
 assert.equal(run(`Math.abs(reelEase(.1)-.5852730721179636)<.00001&&Math.abs(reelEase(.5)-.9662364338970933)<.00001`),true);
-assert.equal(run(`(()=>{let prev=0;for(let ms=1;ms<=SPIN_DURATION;ms+=7){const p=reelEase(ms/SPIN_DURATION);if(p<prev||p<0||p>1)return false;prev=p;}return SPIN_DURATION>=5000&&SPIN_DURATION<=7000&&reelEase(0)===0&&reelEase(1)===1&&60*reelEase(1/60)>.8&&60*(1-reelEase(.65))<1;})()`),true);
+assert.equal(run(`(()=>{let prev=0;for(let ms=1;ms<=SPIN_DURATION;ms+=7){const p=reelEase(ms/SPIN_DURATION);if(p<prev||p<0||p>1)return false;prev=p;}return SPIN_DURATION===5000&&rollTravel(0)===0&&rollTravel(1)===60&&rollTravel(.6)>46&&rollTravel(.72)===56&&60-rollTravel(.95)<.1;})()`),true);
 assert.equal(run(`(()=>{const r=makeReelSpin(3,true);return r.landingOffset===0&&r.position===60&&reelPositionAt(1,r.position,true)===60&&[0,.2,.5,.9].every(t=>Number.isInteger(reelPositionAt(t,r.position,true)));})()`),true);
 // Cached full-body sprites must settle at the same coordinates as the final result.
 assert.equal(run(`(()=>{const source={x:0,y:0,w:600,h:1000},sg=alignedGeometry(0,source);for(const[W,H]of[[900,650],[1440,900],[375,350]]){const{box,geometry:g}=reelLayout(W,H),scale=g.faceH/sg.faceH;for(let i=0;i<8;i++){const s=alignedGeometry(i,source),t=alignedGeometry(i,box);const mapped={x:g.anchorX+(s.x-sg.anchorX)*scale,y:g.anchorY+(s.y-sg.anchorY)*scale,w:s.w*scale,h:s.h*scale};for(const key of['x','y','w','h'])if(Math.abs(mapped[key]-t[key])>.001)return false;}}return true})()`),true);
@@ -38,6 +38,7 @@ assert.equal(run(`[-10,NaN,0,.5,1,10].every(t=>{const p=reelPositionAt(t,60,fals
 assert.equal(run(`validateBackup({format:'noel-magic-v1',state:{people:[],results:[],settings:{volume:10}}}).settings.volume`),1);
 assert.equal(run(`validateBackup({format:'noel-magic-v1',state:{people:[],results:[],settings:{}}}).settings.volume`),.5);
 assert.equal(run(`REVEAL_DURATION`),1500);
+assert.equal(run(`(()=>{for(let k=0;k<8;k++){const r=makeReelSpin(k);if(reelPositionAt(.72,r.position,false)!==56||reelPositionAt(1,r.position,false)!==r.position)return false;}return true})()`),true);
 const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'DOM identifiers must stay unique');
 assert.match(html,/id="hostConsole"[^>]*hidden/);assert.match(html,/class="on-stage cinematic"/);

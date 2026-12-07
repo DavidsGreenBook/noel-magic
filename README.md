@@ -7,7 +7,7 @@ Sân khấu sinh nhật tháng 12 cho 26 người, dùng trên laptop và màn h
 ## Trải nghiệm V2
 
 - **Chào đón:** chân dung và tên người được chọn trên sân khấu đỏ, tuyết và ánh vàng. Không lộ trước trang phục.
-- **Roll 6 giây:** 68 nhân vật toàn thân trượt nhanh từ phải sang trái, giảm tốc theo `cubic-bezier(.1,.9,.2,1)`. Kết quả chọn trước, đặt ở index 60, điểm dừng lệch ngẫu nhiên tối đa 38% trong ô trúng. Tick theo ranh giới ô.
+- **Roll 5 giây:** Video H.264 60 fps dựng sẵn chạy 3,6 giây đầu; 1,4 giây cuối nối sang nhân vật đã ghép mặt, hãm ngắn về đúng kết quả. Nếu video chưa tải hoặc không phát được, Canvas chạy thay thế. Kết quả chọn trước, đặt ở index 60, điểm dừng lệch ngẫu nhiên tối đa 38% trong ô trúng. Tick theo ranh giới ô.
 - **Reveal 1,5 giây:** nhân vật trúng di chuyển sang bục bên phải; chân dung cùng trang phục phóng lớn mờ bên trái, tên người chơi nổi bật, dải sáng và confetti hai bên. Màn hình giữ nguyên để chụp ảnh.
 - **Tập thể:** kết quả mới nhất của mỗi người cùng đứng trên hai tầng tuyết. 26 người chia hai hàng 13, có tên dưới chân, hiệu ứng xuất hiện theo hàng và tải PNG 4K.
 
@@ -46,3 +46,7 @@ Bản V2 đã kiểm tra trực tiếp trên Chrome: roll → reveal → ngườ
 - `index.html`, `style.css`: giao diện sân khấu và hậu trường.
 - `costumes-v2.png`, `stage-crimson.png`, `demo-portraits.png`: tài nguyên V2; xem [ASSETS.md](ASSETS.md).
 - `vcx-logo.webp`: logo BTC cung cấp, giữ nguyên nội dung.
+
+## Cập nhật V3
+
+Font Noto Serif Display / Noto Sans nhúng cục bộ với bộ ký tự tiếng Việt và dấu tổ hợp; không phụ thuộc font máy. Chân dung nền dùng mặt nạ elip mềm ở cả bốn cạnh. Màn kết quả thêm quỹ đạo ánh sáng, hạt vàng và dấu nhấn. Giới hạn Canvas tối đa Full HD, đoạn roll nhanh phát video dựng sẵn để giảm tải. `render-roll.cjs` tạo lại video bằng @napi-rs/canvas và ffmpeg (chỉ lúc phát triển). Font theo giấy phép OFL trong `FONT-LICENSE.txt`.
