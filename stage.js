@@ -15,11 +15,25 @@ const SAMPLE_ROLL_DURATION=3600;
 let videoActive=false;
 function stopRollVideo(){const v=$('#rollVideo');if(v){v.pause();v.hidden=true;}videoActive=false;}
 async function startRollVideo(){
- const v=$('#rollVideo');if(reducedMotion()||!v)return false;
+ const v=$('#rollVideo');if(!v)throw new Error('Không tìm thấy cảnh motion.');
  // Do not silently skip the approved scene while its video is still loading.
- if(v.readyState<2){const ready=await new Promise(resolve=>{let timer;const done=ok=>{clearTimeout(timer);v.removeEventListener('loadeddata',loaded);v.removeEventListener('error',failed);resolve(ok);},loaded=()=>done(true),failed=()=>done(false);v.addEventListener('loadeddata',loaded,{once:true});v.addEventListener('error',failed,{once:true});timer=setTimeout(()=>done(false),8000);v.load();});if(!ready)return false;}
+ if(v.readyState<2){const ready=await new Promise(resolve=>{let timer;const done=ok=>{clearTimeout(timer);v.removeEventListener('loadeddata',loaded);v.removeEventListener('error',failed);resolve(ok);},loaded=()=>done(true),failed=()=>done(false);v.addEventListener('loadeddata',loaded,{once:true});v.addEventListener('error',failed,{once:true});timer=setTimeout(()=>done(false),8000);v.load();});if(!ready)throw new Error('Chưa tải được cảnh motion. Nhấn Enter để thử lại.');}
  v.currentTime=0;v.playbackRate=1.05;
- let timer;try{await Promise.race([v.play(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Video playback timeout')),4000);})]);v.hidden=false;videoActive=true;return true;}catch{stopRollVideo();return false;}finally{clearTimeout(timer);}
+ let timer;try{await Promise.race([v.play(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Video playback timeout')),4000);})]);v.hidden=false;videoActive=true;return true;}catch{stopRollVideo();throw new Error('Chưa phát được cảnh motion. Nhấn Enter để thử lại.');}finally{clearTimeout(timer);}
+}
+// All event presentations use the SAME mystery-character movie. Reveal waits
+// for actual media progress, so buffering cannot silently shorten/skip the roll.
+function waitForRollMotion(v,{onProgress=()=>{},now=()=>performance.now(),schedule=setTimeout,cancel=clearTimeout}={}){
+ return new Promise((resolve,reject)=>{let timer,lastTime=-1,lastAdvance=now(),finished=false;
+  const end=SAMPLE_ROLL_DURATION/1000*v.playbackRate;
+  function finish(error){if(finished)return;finished=true;cancel(timer);error?reject(error):resolve();}
+  function tick(){try{const t=v.currentTime;if(v.error)throw new Error('Video motion bị gián đoạn. Nhấn Enter để thử lại.');if(t>lastTime+.001){lastTime=t;lastAdvance=now();}onProgress(Math.min(1,t/end));if(t>=end||v.ended&&t>=end-.1)return finish();if(now()-lastAdvance>10000)throw new Error('Video motion chưa chạy. Nhấn Enter để thử lại.');timer=schedule(tick,50);}catch(error){finish(error);}}
+  tick();
+ });
+}
+async function playSharedRoll(){
+ await startRollVideo();stageMode='spinning';$('#stage').dataset.scene='spinning';$('#stage').dataset.rollPhase='boost';$('#rollBadge').hidden=false;$('#rollPhaseText').textContent='PHIÊN BẢN NOEL NÀO ĐANG CHỜ BẠN?';$('#magicStatus').textContent='ĐANG ROLL NHÂN VẬT NOEL';startRollAudio();startStageLoop();
+ let previousTick=-1;await waitForRollMotion($('#rollVideo'),{onProgress:p=>{spinProgress=p;const tick=Math.floor(p*SAMPLE_ROLL_DURATION/65);if(tick!==previousTick){previousTick=tick;beep(1300-p*600,.025,'square',.015);}}});stopRollVideo();
 }
 function reelTimeAt(position,target=reelTarget){if(position<=0)return 0;if(position>=target)return SPIN_DURATION;let lo=0,hi=1;for(let i=0;i<28;i++){const t=(lo+hi)/2;if(rollTravel(t,target)<position)lo=t;else hi=t;}return (lo+hi)/2*SPIN_DURATION;}
 function makeReelSpin(target,soft=false){

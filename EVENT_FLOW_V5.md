@@ -28,3 +28,11 @@ Santa reuses `santa-hoang-nam-v4.png` from the approved review. `elf-template-v5
 - Existing IndexedDB and backups are retained.
 
 V5.1 validation: real-browser replay of Hoàng Nam kept 18 archived results; Enter again from reveal restarted the video; new Quang Huy draw with duplicate Enter added exactly one result (19 total), with no app console errors. Automated orchestration tests cover unchanged result snapshots/cycles, gallery replay, explicit reroll, duplicate-trigger locking and media fallback.
+
+## V5.2 — one mandatory shared motion for every roll
+
+The user's attached mystery-character scene is the canonical roll for ALL event presentations (new, replay, reroll, gallery). It uses the unchanged `roll-fast.mp4` with question-mark faces. Personal faces are loaded once for reveal only; the app no longer precomposes eight face/body sprites or substitutes a Canvas/soft roll. The existing reduced-motion option still governs reveal and confetti, while the explicitly requested shared movie always plays.
+
+Reveal waits for 3.78 seconds of actual media progress (3.6 seconds at 1.05×). Buffering cannot consume a wall-clock roll deadline and jump to reveal. A 10-second media stall or load/play error returns to idle with a retry message, without adding a draw or changing the costume cycle. Name overlay follows the selected person and is uppercase during roll.
+
+V5.2 browser validation: with the existing soft effect setting, Minh Anh and Phương Linh both played the same mystery video from the beginning, then revealed their own saved face/character/greeting. History stayed at 19 results. Restored vivid effects after the test; no app console errors. Automated tests additionally verify stalled media does not reveal, failures add no draw or cycle change, duplicate triggers remain locked and soft effects do not bypass the movie.

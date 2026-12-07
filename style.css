@@ -101,3 +101,8 @@ body.cinematic .showcase-seal{display:none!important}.cinema-signature{font-size
 .host-console #rerollPerson{width:100%;border-top:1px solid #c0976133;margin-top:18px;padding-top:15px;font-size:11px}
 
 body.cinematic #stage.revealed .cinema-copy{top:53.5%}body.cinematic #stage.revealed #stageWish{position:absolute;left:4.7%;top:90%;width:53%;max-width:53%;margin:0;font-size:1cqw;line-height:1.45;z-index:3}body.cinematic #stage:not(.revealed) #stageWish{display:none}.stage-personal-greeting{pointer-events:none}
+
+/* Every roll uses the approved mystery movie, above the idle/reveal canvas. */
+body.cinematic #stage[data-scene=spinning] #rollVideo{z-index:4}
+body.cinematic #stage[data-scene=spinning] .cinema-copy,body.cinematic #stage[data-scene=spinning] .cinema-brand,body.cinematic #stage[data-scene=spinning] .cinema-roll-caption,body.cinematic #stage[data-scene=spinning] .cinema-signature{z-index:5}
+body.cinematic #stage[data-scene=spinning] #selectedName{text-transform:uppercase}

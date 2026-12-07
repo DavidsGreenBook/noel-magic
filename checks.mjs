@@ -43,30 +43,32 @@ assert.equal(run(`(()=>{for(let k=0;k<8;k++){const r=makeReelSpin(k);if(reelPosi
 // Exercise the real event orchestration with media/rendering stubs: saved results
 // must run the full presentation without changing draw history or costume cycles.
 const flowNodes=new Map();
-const flowCtx=vm.createContext({document:{activeElement:{blur(){}},querySelector:key=>{if(!flowNodes.has(key))flowNodes.set(key,{getContext:()=>({}),dataset:{},classList:{add(){},remove(){}},hidden:false});return flowNodes.get(key)}},Image:class{},matchMedia:()=>({matches:false}),crypto:webcrypto,console,encodeURIComponent,decodeURIComponent,Map,Promise,Uint32Array,performance:{now:()=>100}});
+const flowCtx=vm.createContext({document:{activeElement:{blur(){}},querySelector:key=>{if(!flowNodes.has(key))flowNodes.set(key,{getContext:()=>({}),dataset:{},classList:{add(){},remove(){}},hidden:false});return flowNodes.get(key)}},Image:class{},matchMedia:()=>({matches:false}),crypto:webcrypto,console:{...console,error(){}},encodeURIComponent,decodeURIComponent,Map,Promise,Uint32Array,performance:{now:()=>100}});
 vm.runInContext(js,flowCtx);
 const flow=code=>vm.runInContext(code,flowCtx);
 flow(`let calls=[],draws=0,mediaOK=true,gate=null;
  resetStage=()=>{calls.push('reset');currentResult=null;stageMode='idle';};
  renderPeople=()=>{};setConsole=()=>{};closeRoster=()=>{};startStageLoop=()=>{};syncMusic=()=>{};buildCharacters=()=>{};stopRollAudio=()=>{};beep=()=>{};
  loadImage=async src=>{calls.push('face:'+src);return src};prepareFullBodyReel=()=>calls.push('compose');
- startRollVideo=async()=>{calls.push('video');return mediaOK};stopRollVideo=()=>calls.push('stop-video');startRollAudio=()=>{};
+ startRollVideo=async()=>{calls.push('video');if(!mediaOK)throw new Error('media unavailable');return true};
+ waitForRollMotion=async()=>{calls.push('motion');if(gate)await gate};toast=()=>{};stopRollVideo=()=>calls.push('stop-video');startRollAudio=()=>{};
  animateRoll=async(frame,options)=>{calls.push('animate:'+options.duration);if(gate)await gate;frame(options.duration,1);};
  showResult=r=>{calls.push('reveal');currentResult=r;stageMode='revealing';};persist=async()=>{};
  const realChoose=chooseCharacter;chooseCharacter=()=>{draws++;return realChoose()};
  artReady=true;state.people=[{id:'p1',name:'Hoàng Nam',face:'face-A',wish:'Chúc Nam rực rỡ!'}];selectedId='p1';state.results=[];state.used=[];state.settings.noRepeat=true;`);
 await flow('spin()');
 assert.equal(flow('state.results.length'),1);assert.equal(flow('draws'),1);
-assert.deepEqual(Array.from(flow('calls')),['reset','face:face-A','compose','video','animate:3600','stop-video','reveal','animate:2200']);
+assert.deepEqual(Array.from(flow('calls')),['reset','face:face-A','video','motion','stop-video','reveal','animate:2200']);
 flow('var savedSnapshot=JSON.stringify(state.results),usedSnapshot=JSON.stringify(state.used);calls=[];');
 await flow('spin()'); // Enter from the revealed scene must replay as well.
 assert.equal(flow('JSON.stringify(state.results)===savedSnapshot&&JSON.stringify(state.used)===usedSnapshot&&draws===1'),true);
-assert.equal(flow("calls.includes('animate:3600')&&calls.includes('reveal')&&stageMode==='revealed'&&!spinning"),true);
+assert.equal(flow("calls.includes('motion')&&calls.includes('reveal')&&stageMode==='revealed'&&!spinning"),true);
 flow('switchTab=()=>{};calls=[];state.people[0].face="changed-face";state.people[0].wish="changed-wish";');
 await flow('presentSavedResult(state.results[0])');
 assert.equal(flow('currentResult.face==="face-A"&&currentResult.wish==="Chúc Nam rực rỡ!"&&JSON.stringify(state.results)===savedSnapshot&&draws===1'),true);
 flow('calls=[];mediaOK=false;');await flow('spin()');
-assert.equal(flow("calls.includes('animate:5000')&&calls.includes('reveal')&&state.results.length===1"),true);
+assert.equal(flow("!calls.includes('reveal')&&state.results.length===1&&draws===1&&!spinning&&stageMode==='idle'&&JSON.stringify(state.used)===usedSnapshot"),true);
+flow('mediaOK=true;');
 await flow('spin({reroll:true})');
 assert.equal(flow('draws===2&&state.results.length===2&&state.results[0].id!==state.results[1].id&&state.results[0].character!==state.results[1].character'),true);
 flow('calls=[];var release;gate=new Promise(r=>release=r);');
@@ -74,6 +76,14 @@ const pending=flow('spin({reroll:true})');await Promise.resolve();await Promise.
 assert.equal(flow('spinning'),true);const drawsBefore=flow('draws');await flow('spin({reroll:true})');assert.equal(flow('draws'),drawsBefore);
 flow('gate=null;release()');await pending;assert.equal(flow('state.results.length'),3);
 assert.equal(flow('!spinning'),true);
+// A stalled movie cannot consume the roll deadline and reveal unseen content.
+run(`function mediaRig(){let clock=0,callback=null,video={currentTime:0,playbackRate:1.05,ended:false,error:null};return{video,options:{now:()=>clock,schedule:f=>{callback=f;return 1},cancel:()=>{callback=null}},step(ms,time){clock=ms;video.currentTime=time;const f=callback;callback=null;if(f)f()},pending:()=>!!callback};}`);
+assert.equal(await run(`(async()=>{const r=mediaRig(),p=waitForRollMotion(r.video,r.options);r.step(4000,0);if(!r.pending())return false;r.step(5000,1);if(!r.pending())return false;r.step(6000,3.79);await p;return !r.pending()})()`),true);
+await assert.rejects(run(`(async()=>{const r=mediaRig(),p=waitForRollMotion(r.video,r.options);r.step(11000,0);await p})()`),/motion/);
+await assert.rejects(run(`(async()=>{const r=mediaRig();r.video.error={code:3};await waitForRollMotion(r.video,r.options)})()`),/motion/);
+// Even a stored soft preference must use this explicitly requested common movie.
+ctx.setTimeout=setTimeout;ctx.clearTimeout=clearTimeout;
+assert.equal(await run(`(async()=>{const v={readyState:2,currentTime:2,hidden:true,playbackRate:1,play:async()=>{},pause(){}};document.querySelector=()=>v;state.settings.effects='soft';const ok=await startRollVideo();return ok&&videoActive&&!v.hidden&&v.currentTime===0&&v.playbackRate===1.05})()`),true);
 assert.equal(run('SAMPLE_ROLL_DURATION'),3600);
 const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'DOM identifiers must stay unique');
@@ -81,4 +91,4 @@ assert.match(html,/id="rollVideo" src="roll-fast\.mp4"/);
 assert.match(html,/id="hostConsole"[^>]*hidden/);assert.match(html,/class="on-stage cinematic"/);
 const scripts=[...html.matchAll(/<script src="([^"<>]+)"/g)].map(m=>m[1]);assert.equal(scripts.length,1);assert.match(scripts[0],/^noel-magic-[a-f0-9]{12}\.js$/);
 assert.equal(fs.readFileSync(new URL(scripts[0],import.meta.url),'utf8'),fs.readFileSync(new URL('app.js',import.meta.url),'utf8')+'\n'+fs.readFileSync(new URL('stage.js',import.meta.url),'utf8'));
-console.log('Passed: full saved-result roll/reveal, unchanged replay history/cycle/snapshots, explicit reroll, duplicate-trigger lock, video fallback, callback error recovery, stalled-RAF deadline, monotonic animation clock, atomic script bundle, CSV, names, full-body bounds, fair 26-person cycles, 68-card winner placement, exact cubic-bezier, border synchronization, randomized landing, reduced motion, sprite alignment, confetti, backup round-trip, latest-per-person group and 26-person stage layout.');
+console.log('Passed: full saved-result roll/reveal, unchanged replay history/cycle/snapshots, explicit reroll, duplicate-trigger lock, mandatory shared movie, media-progress gate, stall recovery without new draw, soft-preference playback, callback error recovery, stalled-RAF deadline, monotonic animation clock, atomic script bundle, CSV, names, full-body bounds, fair 26-person cycles, 68-card winner placement, exact cubic-bezier, border synchronization, randomized landing, reduced motion, sprite alignment, confetti, backup round-trip, latest-per-person group and 26-person stage layout.');
