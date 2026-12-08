@@ -22,3 +22,8 @@ Tạo ngày 07/12/2026 bằng công cụ tạo ảnh. Không sinh ảnh hoặc g
 
 ## V6 lobby
 `lobby-hall-v6.png`: original generated crimson Christmas ballroom background with a central gilded portal and empty side walls; no text or people. All participant names are rendered by the app. Created with the built-in image generation tool for this project.
+
+
+## V7 paired outfits
+
+`outfits/` contains 26 optimized WebP derivatives of the 13 male/female PNG pairs generated for the event. The head accessories follow the user-provided purchased-product references; full-body clothing is imaginative, not a representation of purchased full costumes. Original PNGs and prompts were delivered in the paired-outfit review archive. `outfits.js` keeps separate face ellipses, visible bounds and sole anchors for each version. Images are loaded when needed and the original mystery roll movie is unchanged. No participant photos are included.

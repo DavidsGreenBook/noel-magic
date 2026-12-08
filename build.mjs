@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-const source=['app.js','stage.js'].map(path=>fs.readFileSync(new URL(path,import.meta.url),'utf8')).join('\n');
+const source=['outfits.js','event-outfits.js','app.js','portal.js','stage.js'].map(path=>fs.readFileSync(new URL(path,import.meta.url),'utf8')).join('\n');
 const hash=createHash('sha256').update(source).digest('hex').slice(0,12);
 const bundle='noel-magic-'+hash+'.js';
 fs.writeFileSync(new URL(bundle,import.meta.url),source);

@@ -132,3 +132,24 @@ body.cinematic #group{position:relative}
 @keyframes portalLobby{to{transform:rotate(18deg) scale(1.06);opacity:.5}}@keyframes lobbyDim{to{opacity:.15;filter:blur(2px)}}@keyframes lobbySelected{0%{opacity:0;transform:translateY(20px) scale(.7)}35%,65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}@keyframes lobbyGate{to{transform:scale(6);opacity:0}}@keyframes lobbyFlash{0%,55%{opacity:0}85%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.portal-orbit,.lobby-portal>span{animation:none}#lobby.entering:after,#lobby.entering .lobby-portal{animation:none}#lobby.entering #lobbySelection{animation:none;opacity:1}}
 @media(max-width:700px){.lobby-name{font-size:1.5cqw}.lobby-name.reserved{font-size:1.1cqw}.lobby-heading p{font-size:2cqw}.lobby-bottom small{font-size:.9cqw}.scene-home{padding:5px 8px;font-size:10px}.lobby-name small{font-size:.8cqw}}
+
+
+/* V7: a non-scrolling perspective stage, with the reviewed two-leaf portal. */
+body.cinematic #lobby{overflow:clip;perspective:1100px;background:#400e17}
+#lobbyRoom{position:absolute;inset:0;background:#400e17 url('lobby-hall-v6.png') center/cover no-repeat;transform-origin:50% 53%;transform-style:preserve-3d;will-change:transform}
+#lobbyRoom:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#17040b44,transparent 25%,transparent 80%,#1c050b99)}
+.lobby-heading{top:1.5%}.lobby-heading h1{font-style:italic;margin:-1.2cqw 0 .4cqw}.lobby-heading>span{display:inline-block;padding:.5cqw 1.5cqw;border-radius:30px;background:#230710dc;border:1px solid #ffc57444;box-shadow:0 4px 22px #15020aa0;color:#fff5d2}
+.gate-aperture{position:absolute;left:40.9%;top:25%;width:18.3%;height:53%;border-radius:50% 50% 0 0 / 20% 20% 0 0;overflow:hidden;perspective:700px;background:#fff6d6;box-shadow:0 0 0 2px #ffdf91,0 0 70px #ffce6b33;z-index:1}
+#gateDepth{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 57%,#fffdf1 5%,#fff4bd 35%,#ffc45d 70%,#ffae48);opacity:.2}
+#gateDepth:before,#gateDepth:after{content:'';position:absolute;inset:12%;border:3px solid #fff8d4;border-radius:50%;box-shadow:0 0 30px #fff6d4,inset 0 0 30px #fff6d4}#gateDepth:after{inset:26%;opacity:.7}
+.gate-door{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(100deg,#7b3f22,#f0c776 16%,#c38b45 40%,#f7dd9c 58%,#a56b32 88%,#ffebae);border:2px solid #f9df9d;backface-visibility:hidden;will-change:transform}
+#gateLeft{left:0;transform-origin:left center}#gateRight{right:0;transform-origin:right center}.gate-door:before{content:'';position:absolute;inset:1.1cqw .7cqw;border:2px solid #8d5b36;box-shadow:inset 0 0 0 5px #ffefb555;border-radius:80px 80px 4px 4px}.gate-door:after{content:'✧';position:absolute;top:45%;left:0;right:0;text-align:center;font:3.6cqw 'Magic Display';color:#78512d;text-shadow:0 1px #fff0bc}.gate-door i{position:absolute;width:55%;height:55%;left:22%;top:25%;border:2px solid #9b6b3e;transform:rotate(15deg);border-radius:50%}#gateRight i{transform:rotate(-15deg)}
+#gateSeam{position:absolute;left:49.5%;top:0;bottom:0;width:1%;background:#fff8d8;box-shadow:0 0 35px 7px #fff4b8;opacity:.25}
+.gate-aura{position:absolute;inset:13% 28% 12%;pointer-events:none;background:radial-gradient(ellipse,#ffcb6a33,transparent 68%);mix-blend-mode:screen;animation:gateBreathe 4s ease-in-out infinite alternate;z-index:2}.gate-floor{position:absolute;left:25%;right:25%;top:76%;height:17%;background:radial-gradient(ellipse,#ffcd6d66,transparent 70%);transform:perspective(600px) rotateX(65deg);mix-blend-mode:screen;z-index:2;animation:gateBreathe 3s infinite alternate}
+#lobbyFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#portalStreaks{position:absolute;inset:-50%;pointer-events:none;z-index:9;background:repeating-conic-gradient(from 0deg at 50% 51%,transparent 0deg 10deg,#ffe6ab66 10.1deg 10.2deg,transparent 10.4deg 20deg);mask-image:radial-gradient(ellipse,transparent 12%,#000 70%);opacity:0}
+#portalFade{position:fixed;inset:0;pointer-events:none;z-index:90;background:radial-gradient(ellipse at 50% 52%,#fffef3 20%,#fff6cd 55%,#ffe7a8);opacity:0}
+#lobby.entering .lobby-wing,#lobby.entering #lobbySelection{animation:none}#lobby.entering:after{display:none}.lobby-bottom{bottom:2.6%}.lobby-bottom small{display:none}
+.cycle-used{opacity:.4;filter:saturate(.4)}.outfit-label{display:block;font-size:16px;color:#625340;margin:14px 0}.outfit-label select{display:block;width:100%;margin-top:8px;font-size:16px;padding:10px}#newOutfit{max-width:170px;padding:8px;font-size:14px}.prep-person small{font-size:12px}.costume-catalog .char-card b{font-size:14px}
+@keyframes gateBreathe{to{opacity:.55;filter:brightness(1.3)}}
+@media(prefers-reduced-motion:reduce){.gate-aura,.gate-floor{animation:none}}

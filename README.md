@@ -1,3 +1,13 @@
+# VCX’s Noel Magic · V7
+
+[Open V7](https://davidsgreenbook.github.io/noel-magic/?v=7)
+
+Đã tích hợp 13 nhân vật / 26 phiên bản nam–nữ, trường khai báo phiên bản tại Chuẩn bị và CSV, chu kỳ 13 lượt không lặp, lưu phiên bản theo kết quả để phát lại đúng. Cổng hai cánh có chuyển động tiến vào; giữ nguyên video roll đã duyệt. Kết quả cũ được giữ nguyên. Tập thể dùng bố cục 9–9–8, có kết quả mới/cũ và xuất 4K.
+
+Chi tiết sử dụng và tương thích: [EVENT_FLOW_V7.md](EVENT_FLOW_V7.md).
+
+---
+
 # VCX’s Noel Magic · V6 — Đại sảnh phép màu
 
 [Open V6](https://davidsgreenbook.github.io/noel-magic/?v=6)
