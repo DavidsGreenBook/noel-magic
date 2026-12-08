@@ -7,3 +7,5 @@ for(const m of costumes){const p=placement(m);assert.ok(Math.abs(p.y+m.sole[1]*p
 const js=fs.readFileSync('portal-review.js','utf8'),html=fs.readFileSync('portal-review.html','utf8');assert.ok(!/indexedDB|localStorage/.test(js));assert.match(html,/src="roll-fast\.mp4"/);assert.ok(!html.includes('app.js'));const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);for(const match of js.matchAll(/\$\('#([^' ]+)'\)/g)){for(const id of match[1].split(',#'))if(!id.includes(' option'))assert.ok(ids.includes(id),id);}
 for(const f of['portal-review.js','portal-review.css']){const hash=crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0,10);assert.ok(html.includes(f+'?v='+hash),'Run node portal-review-build.cjs');}
 console.log('Passed: independent review, unchanged movie, portal depth and occlusion phases, foot anchoring, safe face ovals, assets, unique DOM identifiers and cache versions.');
+
+assert.match(fs.readFileSync('portal-review.css','utf8'),/transform:scale\(var\(--fit,1\)\);overflow:clip;/,'Keep the perspective stage from becoming a focus-scroll container');
